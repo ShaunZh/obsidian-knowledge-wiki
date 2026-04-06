@@ -1,0 +1,4 @@
+interface:
+  display_name: Obsidian Vault Maintainer
+  short_description: Initialize and maintain a fixed markdown vault for Codex-driven knowledge accumulation.
+  category: productivity
