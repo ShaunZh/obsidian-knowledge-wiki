@@ -1,57 +1,57 @@
-# Note type boundaries
+# Note 类型边界
 
 ## Source note
 
-Purpose: summarize one raw source.
+用途：总结单个 raw source。
 
-Typical sections:
-- Summary
-- Core idea
-- Key points
-- Important details
-- Related topics
-- Related entities
-- Open questions
+典型章节：
+- 摘要
+- 核心观点
+- 关键要点
+- 重要细节
+- 相关主题
+- 相关实体
+- 开放问题
 
 ## Topic note
 
-Purpose: maintain a reusable concept across many sources.
+用途：维护一个可跨多个来源复用的概念。
 
-Typical sections:
-- Topic summary
-- Core idea
-- Main components and workflow
-- Contrast or framing
-- Current understanding
-- Evidence and source links
-- Open questions
-- Related pages
+典型章节：
+- 主题概述
+- 核心观点
+- 主要组成与流程
+- 对比或框架
+- 当前理解
+- 证据与来源链接
+- 开放问题
+- 相关页面
 
 ## Entity note
 
-Purpose: preserve context on a person, company, product, place, or project that will recur.
+用途：为会反复出现的人、公司、产品、地点或项目保留上下文。
 
-Typical sections:
-- Overview
-- Why this entity matters
-- Key facts
-- Related topics
-- Supporting source notes
+典型章节：
+- 概览
+- 这个实体为什么重要
+- 关键事实
+- 相关主题
+- 支撑它的 source notes
 
 ## Synthesis note
 
-Purpose: preserve a reusable answer to a specific question.
+用途：保存某个具体问题的可复用答案。
 
-Typical sections:
-- Answer
-- Short answer
-- Detailed explanation
-- Supporting notes
-- Open issues
+典型章节：
+- 回答
+- 简短回答
+- 详细说明
+- 支撑笔记
+- 未解决问题
 
-## Boundary rules
+## 边界规则
 
-- Do not let a topic note become a source summary.
-- Do not let a synthesis note become a vague topic page.
-- Do not create entity notes for one-off mentions.
-- Prefer linking notes over copying the same text into many notes.
+- 不要让 topic note 退化成 source summary。
+- 不要让 synthesis note 变成模糊的 topic page。
+- 不要为一次性提及的实体创建 entity note。
+- 优先通过链接关联 notes，而不是在多个 notes 里复制相同内容。

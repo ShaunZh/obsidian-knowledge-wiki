@@ -10,16 +10,16 @@ published:
 tags: []
 ---
 
-# Summary
+# 摘要
 
-## Core idea
+## 核心观点
 
-## Key points
+## 关键要点
 
-## Important details
+## 重要细节
 
-## Related topics
+## 相关主题
 
-## Related entities
+## 相关实体
 
-## Open questions
+## 开放问题

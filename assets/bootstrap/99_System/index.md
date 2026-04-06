@@ -1,9 +1,9 @@
-# Index
+# 索引
 
-## Sources
+## 来源
 
-## Topics
+## 主题
 
-## Entities
+## 实体
 
-## Syntheses
+## 综合

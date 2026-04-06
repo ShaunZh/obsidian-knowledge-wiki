@@ -3,7 +3,7 @@ name: obsidian-vault-maintainer
 description: initialize and maintain an obsidian-style markdown vault for long-term knowledge accumulation using codex. use when the user wants to create a vault in an empty folder, ingest a specific raw file from 01_Raw into source/topic/entity notes, answer questions from the vault and save reusable syntheses, refine recent or targeted notes, lint the vault structure, or promote a synthesis note. this skill is for the fixed vault layout with 00_schema, 01_raw, 02_sources, 03_topics, 04_entities, 05_syntheses, 90_templates, 99_system, and slides.
 ---
 
-Use this skill only for the fixed vault layout below:
+仅在以下固定 vault 结构中使用此 skill：
 
 - `00_Schema/`
 - `01_Raw/`
@@ -15,9 +15,9 @@ Use this skill only for the fixed vault layout below:
 - `99_System/`
 - `slides/`
 
-## Command semantics
+## 命令语义
 
-Treat the user's request as one of these workflows:
+将用户请求视为以下工作流之一：
 
 - `/init`
 - `/ingest <filename>`
@@ -26,17 +26,17 @@ Treat the user's request as one of these workflows:
 - `/lint [target]`
 - `/promote-synthesis <title-or-path>`
 
-If the user mixes ordinary prose with one of these commands, follow the command semantics.
+如果用户在自然语言里混用了这些命令，仍按对应命令语义执行。
 
-## Workflow overview
+## 工作流总览
 
-1. Identify the command.
-2. Validate required arguments.
-3. Follow the workflow steps below.
-4. Make only the requested changes.
-5. End with a compact review summary: created files, updated files, renamed/merged files if any, and human review concerns.
+1. 识别命令。
+2. 校验必需参数。
+3. 按下面的工作流步骤执行。
+4. 只做本次请求要求的修改。
+5. 最后输出简洁的 review summary：created files、updated files、renamed/merged files（如有）以及 human review concerns。
 
-Read these references when needed:
+需要时请阅读这些参考文件：
 
 - Workflow details: `references/workflow-details.md`
 - Note type boundaries: `references/note-types.md`
@@ -44,20 +44,20 @@ Read these references when needed:
 
 ## /init
 
-Use when the user wants to initialize a new vault in the current directory.
+当用户希望在当前目录初始化一个新 vault 时使用。
 
-### Required behavior
+### 必需行为
 
-- First verify the current directory is empty.
-- If the directory is not empty, stop and tell the user: `Please run /init in an empty folder.`
-- If the directory is empty, create the fixed vault layout exactly.
-- Write the bootstrap files from `assets/bootstrap/` into the new vault.
-- Do not initialize Git automatically.
-- After initialization, mention that Git is recommended but optional.
+- 先确认当前目录为空。
+- 如果目录非空，停止并提示用户：`Please run /init in an empty folder.`
+- 如果目录为空，严格创建固定的 vault 结构。
+- 将 `assets/bootstrap/` 中的 bootstrap 文件写入新 vault。
+- 不要自动初始化 Git。
+- 初始化完成后，说明 Git 是推荐的，但不是必需的。
 
-### Files to create
+### 要创建的内容
 
-Create these directories:
+创建这些目录：
 
 - `00_Schema/`
 - `01_Raw/`
@@ -69,7 +69,7 @@ Create these directories:
 - `99_System/`
 - `slides/`
 
-Create these files by copying the corresponding asset contents:
+通过复制对应 asset 内容创建这些文件：
 
 - `00_Schema/Usage Guide.md`
 - `90_Templates/source_note.md`
@@ -87,93 +87,93 @@ Create these files by copying the corresponding asset contents:
 
 ## /ingest <filename>
 
-Use when the user wants to process exactly one raw file.
+当用户希望处理单个 raw 文件时使用。
 
-### Validation
+### 校验规则
 
-- Require an explicit filename argument.
-- If the filename is missing, stop and say: ``/ingest requires a filename from 01_Raw/.``
-- Resolve the target as `01_Raw/<filename>`.
-- If the file does not exist, stop and say that the file was not found in `01_Raw/`.
+- 必须提供明确的文件名参数。
+- 如果缺少文件名，停止并提示：`/ingest 需要提供 01_Raw/ 中的文件名。`
+- 将目标解析为 `01_Raw/<filename>`。
+- 如果文件不存在，停止并提示该文件未在 `01_Raw/` 中找到。
 
-### Behavior
+### 行为要求
 
-- Never modify the raw file.
-- Create one source note for the raw source in `02_Sources/` using the source template.
-- Create or update topic/entity notes only when clearly reusable.
-- Prefer updating existing strong notes over creating new notes.
-- Add internal links among relevant notes.
-- Update `99_System/index.md` when a durable page is added.
-- Add one short log entry to `99_System/log.md` using the exact lightweight log format in `references/review-checklist.md`.
+- 绝不要修改 raw 文件。
+- 使用 source template，在 `02_Sources/` 中为该 raw source 创建一个 source note。
+- 只有在明确可复用时才创建或更新 topic/entity notes。
+- 优先更新已有的强笔记，而不是创建新笔记。
+- 在相关 notes 之间补充内部链接。
+- 当新增了可长期保留的页面时，更新 `99_System/index.md`。
+- 按 `references/review-checklist.md` 中的轻量日志格式，在 `99_System/log.md` 中写入一条简短日志。
 
 ## /query <question>
 
-Use when the user wants an answer grounded in the vault.
+当用户希望得到一个基于 vault 的回答时使用。
 
-### Validation
+### 校验规则
 
-- Require a non-empty question.
-- If the question is missing, stop and say: ``/query requires a question.``
+- 问题不能为空。
+- 如果缺少问题，停止并提示：`/query 需要一个问题。`
 
-### Behavior
+### 行为要求
 
-- Read `99_System/index.md` first.
-- Read only the most relevant source/topic/entity notes.
-- Answer from the vault, not from raw files unless needed for verification.
-- If the answer is reusable, save it in `05_Syntheses/` using the synthesis template.
-- Add backlinks when useful.
-- Add one short log entry using the exact lightweight log format in `references/review-checklist.md`.
+- 先读取 `99_System/index.md`。
+- 只读取最相关的 source/topic/entity notes。
+- 回答应基于 vault，而不是直接基于 raw files；只有在验证需要时才回看 raw。
+- 如果答案具备复用价值，使用 synthesis template 将其保存到 `05_Syntheses/`。
+- 在有帮助时添加 backlinks。
+- 按 `references/review-checklist.md` 中的轻量日志格式写入一条简短日志。
 
 ## /refine [target]
 
-Use when the user wants to improve recent results or a specific note.
+当用户希望精修最近结果或某个指定 note 时使用。
 
-### Behavior
+### 行为要求
 
-- If a target is provided, refine only that file or directory.
-- If no target is provided, refine the most recent workflow outputs using the latest relevant real log block in `99_System/log.md` together with the recent notes themselves. Ignore headings, blank lines, and any non-entry text.
-- Prefer fewer, stronger notes.
-- Merge, rename, or tighten notes only when it clearly improves reuse or structure.
-- Preserve note-type boundaries from `references/note-types.md`.
-- Add one short log entry using the exact lightweight log format in `references/review-checklist.md`.
+- 如果提供了 target，只精修该文件或目录。
+- 如果没有提供 target，则结合 `99_System/log.md` 中最近相关的真实日志块和最近产出的 notes 来精修最近一轮结果。忽略标题、空行和任何非日志内容。
+- 优先保留更少但更强的 notes。
+- 只有在明确提升复用性或结构质量时，才进行 merge、rename 或进一步收紧内容。
+- 保持 `references/note-types.md` 中定义的 note type 边界。
+- 按 `references/review-checklist.md` 中的轻量日志格式写入一条简短日志。
 
 ## /lint [target]
 
-Use when the user wants maintenance checks.
+当用户希望做维护性检查时使用。
 
-### Behavior
+### 行为要求
 
-- If a target is provided, lint only that file or directory.
-- If no target is provided, lint the whole vault.
-- Check for orphan pages, duplicate or overlapping notes, weak titles, stale or weakly supported claims, and missing links.
-- Make only safe structural improvements.
-- Add one short log entry using the exact lightweight log format in `references/review-checklist.md`.
+- 如果提供了 target，只 lint 该文件或目录。
+- 如果没有提供 target，则 lint 整个 vault。
+- 检查 orphan pages、重复或重叠的 notes、弱标题、陈旧或证据不足的表述，以及缺失链接。
+- 只做安全的结构性改进。
+- 按 `references/review-checklist.md` 中的轻量日志格式写入一条简短日志。
 
 ## /promote-synthesis <title-or-path>
 
-Use when the user wants to promote a durable synthesis from `draft` to `active`.
+当用户希望将一个可长期保留的 synthesis 从 `draft` 提升为 `active` 时使用。
 
-### Validation
+### 校验规则
 
-- Require an explicit title or path.
-- If missing, stop and say: ``/promote-synthesis requires a synthesis title or path.``
+- 必须提供明确的标题或路径。
+- 如果缺少参数，停止并提示：`/promote-synthesis 需要一个 synthesis 标题或路径。`
 
-### Behavior
+### 行为要求
 
-- Resolve the synthesis note.
-- Confirm it is already durable and reusable.
-- Update its metadata from `draft` to `active`.
-- Add supporting links if useful.
-- Update `99_System/index.md` if needed.
-- Add one short log entry using the exact lightweight log format in `references/review-checklist.md`.
+- 解析目标 synthesis note。
+- 确认它已经具备长期保留和复用价值。
+- 将其 metadata 中的状态从 `draft` 更新为 `active`。
+- 如有帮助，补充 supporting links。
+- 如有需要，更新 `99_System/index.md`。
+- 按 `references/review-checklist.md` 中的轻量日志格式写入一条简短日志。
 
-## Non-obvious operating rules
+## 非显而易见的操作规则
 
-- Source notes answer: what this source says.
-- Topic notes answer: what this reusable concept is.
-- Entity notes answer: why this entity matters.
-- Synthesis notes answer: what the reusable answer to a specific question is.
-- When unsure whether to create a topic/entity note, create fewer notes, not more.
-- `99_System/log.md` is a lightweight human-readable change log. Prefer inserting new entries in reverse chronological order directly below the `# Log` heading. If that is not practical, append to the end instead.
-- Use the latest real log block together with the recent workflow outputs to determine scope for `/refine` without a target.
-- Recommend Git for version history, but never initialize or configure Git unless the user explicitly asks.
+- Source notes 回答的是：这个来源具体说了什么。
+- Topic notes 回答的是：这个可复用概念是什么。
+- Entity notes 回答的是：这个实体为什么重要。
+- Synthesis notes 回答的是：某个具体问题的可复用答案是什么。
+- 当你不确定是否需要创建 topic/entity note 时，优先创建更少的 notes，而不是更多。
+- `99_System/log.md` 是一个轻量、可读的变更日志。优先把新条目按倒序插入到 `# 日志` 标题下方；如果不方便，再追加到末尾。
+- 对于无 target 的 `/refine`，请结合最近一条真实日志块和最近的工作流产出来判断范围。
+- 推荐使用 Git 保存版本历史，但除非用户明确要求，否则不要初始化或配置 Git。

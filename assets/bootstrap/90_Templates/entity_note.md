@@ -7,12 +7,12 @@ entity_type:
 tags: []
 ---
 
-# Overview
+# 概览
 
-## Why this entity matters
+## 这个实体为什么重要
 
-## Key facts
+## 关键事实
 
-## Related topics
+## 相关主题
 
-## Supporting source notes
+## 支撑它的 source notes

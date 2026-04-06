@@ -1,38 +1,38 @@
-# Review checklist and log format
+# Review checklist 与日志格式
 
 ## Review checklist
 
-After each workflow, check:
+每次工作流结束后，检查：
 
-1. Page count stayed reasonable.
-2. Titles are short, stable, and reusable.
-3. Source/topic/entity/synthesis boundaries are clear.
-4. New notes link to supporting notes.
-5. Any new topic/entity note is clearly justified.
+1. 页面数量是否保持在合理范围内。
+2. 标题是否简短、稳定、可复用。
+3. Source/topic/entity/synthesis 的边界是否清晰。
+4. 新 notes 是否链接到了支撑它们的 notes。
+5. 新建的 topic/entity note 是否有明确理由。
 
-## Required review summary
+## 必需的 review summary
 
-Always end with:
+结尾必须包含：
 - files created
 - files updated
-- files renamed or merged if any
+- files renamed or merged（如有）
 - human review concerns
 
-## Log format
+## 日志格式
 
-`99_System/log.md` must remain a lightweight human-readable change log. Do not place instructions, examples, or scaffolding in it.
+`99_System/log.md` 必须保持为轻量、可读的变更日志。不要在其中放入说明文字、示例或脚手架内容。
 
-Append exactly one block per workflow run using this exact structure:
+每次工作流执行后，必须写入且只写入一个日志块，格式如下：
 
 ```md
 ## [YYYY-MM-DD HH:mm] <workflow> | <short title>
 - <one-sentence summary of the current change>
 ```
 
-Rules:
-- Use a short human-readable title that describes the current change.
-- The bullet should describe only the current change in plain language.
-- Keep the entry concise and reviewable. Do not turn the log into a file inventory.
-- Prefer reverse-chronological insertion directly below the `# Log` heading.
-- If reverse insertion is not practical in the current workflow, append the new block to the end instead.
-- Do not rewrite older entries unless the user explicitly asks to normalize the log.
+规则：
+- 使用一个简短、可读的标题来概括当前变更。
+- bullet 只描述本次当前变更，使用自然语言。
+- 保持条目简洁、可审阅，不要把日志写成文件清单。
+- 优先将新条目按倒序插入到 `# 日志` 标题下方。
+- 如果当前工作流不方便倒序插入，则追加到文件末尾。
+- 除非用户明确要求规范化旧日志，否则不要改写已有条目。

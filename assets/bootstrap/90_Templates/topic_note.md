@@ -7,16 +7,16 @@ tags: []
 source_count:
 ---
 
-# Topic summary
+# 主题概述
 
-## Core idea
+## 核心观点
 
-## Main components and workflow
+## 主要组成与流程
 
-## Current understanding
+## 当前理解
 
-## Evidence and source links
+## 证据与来源链接
 
-## Open questions
+## 开放问题
 
-## Related pages
+## 相关页面

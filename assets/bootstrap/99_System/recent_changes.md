@@ -1,4 +1,4 @@
-# Recent changes
+# 最近变更
 
 ```dataview
 TABLE file.mtime AS modified

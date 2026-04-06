@@ -7,12 +7,12 @@ question:
 tags: []
 ---
 
-# Answer
+# 回答
 
-## Short answer
+## 简短回答
 
-## Detailed explanation
+## 详细说明
 
-## Supporting notes
+## 支撑笔记
 
-## Open issues
+## 未解决问题

@@ -1,5 +1,5 @@
 
-# Orphans  
+# 孤立页面  
 ```dataview  
 LIST  
 FROM ""  

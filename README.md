@@ -129,7 +129,7 @@ Each workflow writes one short entry to `99_System/log.md` using this format:
 
 Preferred behavior:
 
-- Insert new entries directly below `# Log` when practical
+- Insert new entries directly below the `# 日志` heading when practical
 - Otherwise append to the end
 - Keep entries human-readable and brief
 

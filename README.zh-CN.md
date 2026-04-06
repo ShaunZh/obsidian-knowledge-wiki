@@ -42,7 +42,7 @@ flowchart TD
 - 一个固定的 Obsidian vault 目录结构，用于分离原始资料、Source Notes（来源笔记）、Topic Notes（主题笔记）、Entity Notes（实体笔记）、Synthesis Notes（综合笔记）、templates（模板）和 system files（系统文件）
 - 一组明确的命令工作流：`/init`、`/ingest`、`/query`、`/refine`、`/lint`、`/promote-synthesis`
 - 一套 note taxonomy（笔记类型体系），把“持续积累的 wiki（知识维基）”这个抽象概念转化为可复用的页面类型
-- `99_System/index.md` 和 `99_System/log.md`，作为文章里 index（索引）和 log（日志）的具体实现
+- `99_System/index.md` 和 `99_System/log.md`，作为文章里 index（索引）和 log（日志）的具体实现，并在初始化后的 vault 中分别显示为“索引”和“日志”
 - 一组轻量的运行规则和模板，让这个流程在不同会话中仍然可重复执行
 
 最终结果不是对原文的逐字复刻，而是同一思想的一个更受约束、更便于实践的版本：使用 LLM 维护一个持续演进的 markdown wiki（知识维基），保持 raw（原始资料）不可变，让有价值的答案沉淀为长期资产，并把知识库视为一个会随着 ingest、query 和维护而不断改进的系统。
@@ -129,7 +129,7 @@ flowchart LR
 
 推荐行为：
 
-- 如果方便，优先把新条目插入到 `# Log` 下面
+- 如果方便，优先把新条目插入到 `# 日志` 下面
 - 如果不方便，再追加到末尾
 - 保持条目简洁、可读
 
